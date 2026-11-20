@@ -91,8 +91,8 @@ export const honors = [
       ko: "2026 서울시 빅데이터 활용 경진대회 · 창업부문 제품·서비스 개발 분야",
     },
     description: {
-      en: "Awarded for Seoul Foodservice Site Intelligence, a service predicting three-year survival for prospective foodservice business locations in Seoul. Role: Data & ML Lead.",
-      ko: "서울 요식업 창업 입지의 3년 생존 가능성을 예측하는 서비스 ‘상권을 부탁해’로 수상했습니다. 데이터·ML 개발을 총괄했습니다.",
+      en: "Awarded for Seoul Foodservice Site Intelligence, a service predicting three-year survival for foodservice business locations in Seoul. As Data & ML Lead, improved AUROC from 0.55 to a final 0.69.",
+      ko: "서울 요식업 창업 입지의 3년 생존 가능성을 예측하는 서비스 ‘상권을 부탁해’로 수상했습니다. 데이터·ML 개발을 총괄하며 AUROC를 0.55에서 최종 0.69로 높였습니다.",
     },
     href: "https://data.seoul.go.kr/together/cpthb/cpthbHistView.do?bbsCd=10020&seq=01bcebc28beb6b7259036aec2872ad44&usrId=undefined&ditcCd=2026&ver=1&page=gallery",
   },

@@ -50,8 +50,8 @@ export const projects: Project[] = [
     },
     badge: { en: "Grand Prize · Mayor of Seoul Award", ko: "대상 · 서울특별시장상" },
     summary: {
-      en: "A decision-support service that estimates the three-year survival likelihood of prospective food-service business locations in Seoul. It received the Mayor of Seoul Award after winning the Grand Prize in the competition’s Startup Division. The data and ML pipeline combines 16 public datasets, 139 candidate features, leakage-aware temporal validation (AUROC 0.71), probability calibration, and SHAP explanations.",
-      ko: "서울의 요식업 창업 후보지별 3년 생존 가능성을 예측하는 서비스로, 2026 서울시 빅데이터 활용 경진대회 창업부문 제품·서비스 개발 분야에서 대상을 수상해 서울특별시장상을 받았습니다. 데이터·ML 파이프라인은 공공데이터 16종, 후보 변수 139개, 데이터 누수를 차단한 시점 분할 검증(AUROC 0.71), 확률 보정, SHAP 해석으로 구성됩니다.",
+      en: "A decision-support service that estimates the three-year survival likelihood of prospective food-service business locations in Seoul. It received the Mayor of Seoul Award after winning the Grand Prize in the competition’s Startup Division. The data and ML pipeline combines 16 public datasets, 139 candidate features, leakage-aware temporal validation (final AUROC 0.69), probability calibration, and SHAP explanations.",
+      ko: "서울의 요식업 창업 후보지별 3년 생존 가능성을 예측하는 서비스로, 2026 서울시 빅데이터 활용 경진대회 창업부문 제품·서비스 개발 분야에서 대상을 수상해 서울특별시장상을 받았습니다. 데이터·ML 파이프라인은 공공데이터 16종, 후보 변수 139개, 데이터 누수를 차단한 시점 분할 검증(최종 AUROC 0.69), 확률 보정, SHAP 해석으로 구성됩니다.",
     },
     tags: [
       "Product & Service Development",

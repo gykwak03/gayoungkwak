@@ -226,7 +226,7 @@ EN = {
     "honors_title": "Honors",
     "honors_heading": "Grand Prize and Mayor of Seoul Award",
     "honors_meta": "2026 Seoul Metropolitan Government Big Data Competition | Startup Division, Product & Service Development",
-    "honors_desc": "Awarded for Seoul Foodservice Site Intelligence, a service predicting three-year survival for prospective foodservice business locations in Seoul. Role: Data & ML Lead.",
+    "honors_desc": "As Data & ML Lead for Seoul Foodservice Site Intelligence, improved AUROC from 0.55 to a final 0.69 to support foodservice site selection in Seoul.",
 }
 
 
@@ -297,7 +297,7 @@ KO = {
     "honors_title": "수상",
     "honors_heading": "대상 및 서울특별시장상",
     "honors_meta": "2026 서울시 빅데이터 활용 경진대회 | 창업부문 제품·서비스 개발 분야",
-    "honors_desc": "서울 요식업 창업 입지의 3년 생존 가능성을 예측하는 서비스 ‘상권을 부탁해’로 수상했습니다. 데이터·ML 개발을 총괄했습니다.",
+    "honors_desc": "‘상권을 부탁해’의 데이터·ML 개발을 총괄해 음식점 3년 생존 예측 AUROC를 0.55에서 최종 0.69로 높이고 서울시 소상공인의 입지 선정을 지원했습니다.",
 }
 
 

@@ -21,7 +21,7 @@ signals.
 The XGBoost pipeline combines numeric imputation with target encoding and was
 evaluated on **61,823 food-service business records**. Chronological validation trained on
 the 2019–2021 cohorts and tested on the 2022 cohort, producing an AUROC of
-**0.71**. Future events were excluded from occupancy and business-history
+**0.69** in the final model. Future events were excluded from occupancy and business-history
 features, and offline feature definitions were aligned with the serving pipeline
 to reduce train–serve skew. Rank-preserving calibration converted model outputs
 into service probabilities, while TreeSHAP identified the five most influential
