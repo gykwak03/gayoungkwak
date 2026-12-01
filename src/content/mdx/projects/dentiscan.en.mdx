@@ -1,25 +1,46 @@
-**DentiScan** is a two-stage screening prototype for suspected caries and tooth
-wear in oral photographs. Initial RF-DETR experiments showed weaker detection
-of caries than abrasion, motivating augmentation and threshold experiments.
+**DentiScan** is a four-person capstone project for screening caries and tooth
+wear (abrasion) in oral photographs. It uses [AlphaDent](https://www.computeroptics.ru/KO/PDF/KO49-6/490629.pdf#page=2),
+which contains **1,320 photographs from 295 patients**. Initial RF-DETR results
+were stronger for abrasion than caries, motivating caries-focused augmentation.
 
-Copy-Paste augmentation increased **caries precision from 56.56% to 60.44%** and
-**caries recall from 39.56% to 43.17%**. Combining Copy-Paste with Gamma Correction
-and setting the detection confidence threshold to **0.35** raised caries recall
-to **48.89%**, a gain of **9.33 percentage points** from baseline. Caries precision
-decreased to **50.16%**. The combined configuration was selected to detect more
-caries candidates, with subsequent classification intended to filter the
-additional false positives.
+### Caries detection experiments
 
-The pipeline first detects lesion candidates broadly, then removes crops
-classified as normal. Detection bounding boxes were compared with ground truth
-using IoU to construct the classification dataset. RegNet and Swin Transformer
-were compared, and **Swin Transformer** was selected for the second stage.
+Our team evaluated Copy-Paste augmentation, Gamma Correction, and detection
+thresholds. These results measure **caries only**:
 
-In the final pipeline evaluation, adding Swin Transformer to RF-DETR increased
-**overall precision from 67.41% to 80.63%**, while **overall recall decreased from
-73.25% to 62.74%**. This comparison showed that the second stage filtered false
-positives while also missing some additional true lesions.
+<table>
+  <thead><tr><th scope="col">Detection configuration</th><th scope="col">Caries precision</th><th scope="col">Caries recall</th></tr></thead>
+  <tbody>
+    <tr><td>Baseline</td><td>56.6%</td><td>39.6%</td></tr>
+    <tr><td>Copy-Paste</td><td>60.4%</td><td>43.2%</td></tr>
+    <tr><td>Copy-Paste + Gamma Correction + threshold 0.35</td><td>50.2%</td><td>48.9%</td></tr>
+  </tbody>
+</table>
 
-The Streamlit application was deployed on AWS EC2. It displays **confidence
-scores for each detected region and their mean**, alongside lesion locations
-and counts, so users can inspect the model's confidence in its screening output.
+The combined configuration recovered more caries candidates at the cost of more
+false positives.
+
+### Two-stage pipeline evaluation
+
+I built IoU-labelled crops and compared RegNet with Swin Transformer. The final
+pipeline uses **RF-DETR for detection and a Swin Transformer classifier** to
+re-examine candidate regions and filter false positives.
+
+A separate end-to-end evaluation pooled **caries and abrasion together** and
+reported micro-averaged metrics:
+
+<table>
+  <thead><tr><th scope="col">Metric</th><th scope="col">RF-DETR only</th><th scope="col">RF-DETR + Swin Transformer</th></tr></thead>
+  <tbody>
+    <tr><td>Precision</td><td>67.4%</td><td>80.6%</td></tr>
+    <tr><td>Recall</td><td>73.2%</td><td>62.7%</td></tr>
+    <tr><td>F1</td><td>70.2%</td><td>70.6%</td></tr>
+  </tbody>
+</table>
+
+The caries-only precision of **50.2%** and pooled baseline precision of **67.4%**
+measure different scopes. The classifier removed false positives while also
+missing additional true lesions, demonstrating a precision–recall trade-off.
+
+I integrated the models and deployed the Streamlit application on **AWS EC2**,
+with lesion locations, counts, and per-region confidence scores.

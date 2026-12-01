@@ -28,8 +28,8 @@ export const research: ResearchItem[] = [
       ko: "연세대학교 의과대학 뇌심혈관질환연구센터",
     },
     status: {
-      en: "Under Review · Smart Health · Journal Impact Factor 3.4",
-      ko: "심사 중 · Smart Health · Journal Impact Factor 3.4",
+      en: "Under Review · Smart Health",
+      ko: "심사 중 · Smart Health",
     },
     period: { en: "Jul 2024 – Jul 2025", ko: "2024.07 – 2025.07" },
     role: { en: "First Author & Lead Researcher", ko: "제1저자 · 주도 연구자" },

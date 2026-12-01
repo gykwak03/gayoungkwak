@@ -18,6 +18,11 @@ BallTree neighborhoods at 250, 500, and 1,000 meters to generate 139 candidate
 features, including local demand, competition, accessibility, and site-history
 signals.
 
+The initial five-year survival prototype achieved an **AUROC of 0.55**. Development
+subsequently shifted to the three-year survival target and cohort-based temporal
+validation described here. The final three-year model achieved **AUROC 0.69**;
+these figures describe different development stages and evaluation settings.
+
 The XGBoost pipeline combines numeric imputation with target encoding and was
 evaluated on **61,823 food-service business records**. Chronological validation trained on
 the 2019–2021 cohorts and tested on the 2022 cohort, producing an AUROC of

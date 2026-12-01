@@ -20,9 +20,11 @@ with GPT-4.1. Reproducibility was assessed using rank agreement and top-k overla
 and selected subsets were benchmarked with stratified five-fold XGBoost models.
 
 The prompting procedure influenced reproducibility more strongly than the choice
-of LLM, with Scoring producing the most stable rankings. The best 30-feature LLM
-subset retained **93.0% of the full-feature XGBoost AUROC**, supporting the
-potential of LLMs as assistive tools for feature prioritisation in clinical
-prediction research, especially before a fully labeled cohort is available.
-The manuscript is **under review at Smart Health**. The journal's
-publisher-reported Journal Impact Factor is **3.4**.
+of LLM, with Scoring producing the most stable rankings. At 30 features,
+**GPT-4.1 Ranking achieved AUROC 0.796**, compared with **0.841** for the full
+107-feature XGBoost model. At the same 30-feature budget, label-based mutual
+information and XGBoost gain selection achieved **0.805** and **0.830**,
+respectively. These comparisons quantify the utility and limitations of selecting
+features from descriptions without target-cohort patient values or outcome labels.
+
+The manuscript is **under review at Smart Health**.

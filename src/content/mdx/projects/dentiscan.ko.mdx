@@ -1,24 +1,44 @@
-**DentiScan**은 구강 사진에서 충치와 치아 마모 의심 부위를 선별하는 2단계
-스크리닝 프로토타입입니다. 초기 RF-DETR 실험에서는 치아 마모에 비해 충치 탐지
-성능이 낮아 데이터 증강과 탐지 임계값 조정 실험을 진행했습니다.
+**DentiScan**은 4인 팀으로 수행한 구강 사진 기반 충치·치아 마모 스크리닝 프로젝트입니다.
+[AlphaDent 원논문](https://www.computeroptics.ru/KO/PDF/KO49-6/490629.pdf#page=2)에 명시된
+데이터셋은 **295명의 사진 1,320장**으로 구성됩니다. 초기 RF-DETR 모델은 마모 탐지에 비해
+충치 탐지 성능이 낮아, 충치 데이터 증강 방법을 검토했습니다.
 
-Copy-Paste 증강만 적용했을 때 **충치 Precision은 56.56%에서 60.44%로**,
-**Recall은 39.56%에서 43.17%로** 개선됐습니다. 이후 Copy-Paste와 Gamma Correction을
-함께 적용하고 Detection Confidence Threshold를 **0.35**로 설정했습니다. 그 결과
-충치 Recall은 **48.89%**로, 초기 대비 **9.33%p** 높아졌고 Precision은 **50.16%**로
-낮아졌습니다. 충치 후보를 더 폭넓게 탐지하는 구성을 채택하고, 이후 분류 단계에서
-추가로 발생하는 오탐을 걸러내도록 설계했습니다.
+### 충치 탐지 증강 실험
 
-Detection 단계가 찾은 Bounding Box를 Ground Truth와 IoU 기준으로 비교해
-분류 데이터셋을 구축했습니다. RegNet과 Swin Transformer를 비교한 뒤
-**Swin Transformer**를 최종 분류 모델로 선정했습니다. 탐지 단계에서는 병변 후보를
-폭넓게 찾고, 분류 단계에서는 정상으로 판단된 후보 영역을 제외하는 구조입니다.
+팀에서 Copy-Paste 증강, Gamma Correction, 탐지 임계값을 비교했습니다.
+아래 지표는 **충치 클래스만**을 대상으로 한 탐지 평가입니다.
 
-최종 파이프라인 평가에서 RF-DETR 단독 모델에 Swin Transformer를 추가하자
-**전체 Precision은 67.41%에서 80.63%로 상승**했고,
-**전체 Recall은 73.25%에서 62.74%로 감소**했습니다. 2단계 구조가 오탐 후보를
-걸러내는 동시에 일부 실제 병변도 추가로 놓치는 특성을 확인했습니다.
+<table>
+  <thead><tr><th scope="col">탐지 실험 조건</th><th scope="col">충치 Precision</th><th scope="col">충치 Recall</th></tr></thead>
+  <tbody>
+    <tr><td>Baseline</td><td>56.6%</td><td>39.6%</td></tr>
+    <tr><td>Copy-Paste</td><td>60.4%</td><td>43.2%</td></tr>
+    <tr><td>Copy-Paste + Gamma Correction + 임계값 0.35</td><td>50.2%</td><td>48.9%</td></tr>
+  </tbody>
+</table>
 
-추론 파이프라인은 Streamlit 애플리케이션으로 구현해 AWS EC2에 배포했습니다.
-사용자가 모델의 판단을 살펴볼 수 있도록 **탐지 부위별 신뢰도 점수와 그 평균**을
-병변 위치 및 개수와 함께 제시했습니다.
+최종 조합에서는 충치 후보를 더 많이 찾아 Recall이 높아졌지만, 오탐이 늘어 Precision은 낮아졌습니다.
+
+### 2단계 파이프라인 평가
+
+저는 탐지 영역과 정답 영역을 IoU로 비교해 분류용 crop 데이터를 구축하고,
+RegNet과 Swin Transformer를 비교했습니다. 최종 구조는 **RF-DETR 탐지 모델** 뒤에
+**Swin Transformer 분류기**를 연결해 후보 영역을 재검증하고 오탐을 걸러냅니다.
+
+별도의 전체 파이프라인 평가에서는 **충치와 마모를 합산한 micro-average 지표**를 사용했습니다.
+
+<table>
+  <thead><tr><th scope="col">지표</th><th scope="col">RF-DETR 단독</th><th scope="col">RF-DETR + Swin Transformer</th></tr></thead>
+  <tbody>
+    <tr><td>Precision</td><td>67.4%</td><td>80.6%</td></tr>
+    <tr><td>Recall</td><td>73.2%</td><td>62.7%</td></tr>
+    <tr><td>F1</td><td>70.2%</td><td>70.6%</td></tr>
+  </tbody>
+</table>
+
+앞의 **50.2%는 충치만의 Precision**, **67.4%는 충치·마모를 합산한 탐지 단독 Precision**으로,
+평가 범위가 다릅니다. 분류기를 추가하면 오탐이 줄어드는 동시에 일부 실제 병변도 추가로 제외되어,
+Precision과 Recall 간 절충이 발생했습니다.
+
+모델을 통합한 Streamlit 애플리케이션을 **AWS EC2**에 배포하고,
+병변 위치·개수·부위별 신뢰도 점수를 표시했습니다.

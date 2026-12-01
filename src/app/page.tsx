@@ -7,7 +7,7 @@ import { projects } from "@/content/projects";
 import { research } from "@/content/research";
 import { publicPath } from "@/lib/paths";
 
-const coreSkills = ["Python", "SQL", "R", "C++", "HTML/CSS", "JavaScript", "React", "AWS", "GCP"];
+const coreSkills = ["Python", "SQL", "R", "C++", "JavaScript", "PyTorch", "scikit-learn", "React", "AWS", "GCP", "Git"];
 
 const projectMarks = [
   { src: "/logos/show-me-the-sanggwon-logo.png", alt: "Seoul Foodservice Site Intelligence", scale: "scale-[0.82]" },
@@ -90,10 +90,10 @@ export default function Home() {
           en={
             <>
               <p>
-                Hi, I&apos;m Gayoung, an undergraduate at <strong className="font-semibold text-foreground">Kyung Hee University</strong> double majoring in <strong className="font-semibold text-foreground">Food Science &amp; Nutrition</strong> and <strong className="font-semibold text-foreground">Software Convergence</strong>. I also studied Data Science &amp; Engineering as an exchange student at Instituto Superior Técnico, University of Lisbon.
+                Hi, I&apos;m Gayoung, an undergraduate at <strong className="font-semibold text-foreground">Kyung Hee University</strong> double majoring in <strong className="font-semibold text-foreground">Food and Nutrition</strong> and <strong className="font-semibold text-foreground">Software Convergence</strong>. I also studied Data Science &amp; Engineering as an exchange student at Instituto Superior Técnico, University of Lisbon.
               </p>
               <p>
-                I use clinical records, public data, and medical images to build and evaluate <strong className="font-semibold text-foreground">machine-learning systems</strong>. I focus on predictive performance, reproducibility, and the limits of real-world use.
+                I use clinical records, public data, and medical images to build and evaluate <strong className="font-semibold text-foreground">machine-learning systems</strong>. My research interests are clinical prediction, self-supervised learning for physiological signals, and nutrition informatics.
               </p>
               <p>
                 My work connects <strong className="font-semibold text-foreground">nutrition and health knowledge</strong> with <strong className="font-semibold text-foreground">data and software</strong>. Recent projects include <Link href="/research/delirium-llm" className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">LLM-based feature selection</Link> for ICU delirium prediction, an <Link href="/projects/sanggwon" className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">explainable foodservice-site survival model</Link>, and a <Link href="/projects/dentiscan" className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">two-stage dental image screening pipeline</Link>.
@@ -106,7 +106,7 @@ export default function Home() {
                 안녕하세요, 곽가영입니다. <strong className="font-semibold text-foreground">경희대학교</strong>에서 <strong className="font-semibold text-foreground">식품영양학</strong>과 <strong className="font-semibold text-foreground">소프트웨어융합학</strong>을 복수전공하고 있으며, <strong className="font-semibold text-foreground">리스본대학교 Instituto Superior Técnico 교환학생</strong>으로 Data Science &amp; Engineering 과정을 공부했습니다.
               </p>
               <p>
-                임상 데이터, 공공데이터, 의료 영상을 활용해 <strong className="font-semibold text-foreground">머신러닝 시스템</strong>을 개발하고 평가합니다. 예측 성능과 재현성, 실제 적용 범위와 한계를 함께 검토합니다.
+                임상 데이터, 공공데이터, 의료 영상을 활용해 <strong className="font-semibold text-foreground">머신러닝 시스템</strong>을 개발하고 평가합니다. 임상 예측, 생체신호를 위한 자기지도학습, 영양정보학에 관심이 있습니다.
               </p>
               <p>
                 <strong className="font-semibold text-foreground">영양·헬스케어 분야 지식</strong>과 <strong className="font-semibold text-foreground">데이터·소프트웨어 기술</strong>을 연결하는 작업에 관심이 있습니다. 최근에는 <Link href="/research/delirium-llm" className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">LLM 기반 중환자실 섬망 예측 변수 선택 연구</Link>, <Link href="/projects/sanggwon" className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">설명 가능한 요식업 입지 생존 예측 모델</Link>, <Link href="/projects/dentiscan" className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">두 단계 치과 영상 스크리닝 파이프라인</Link>을 수행했습니다.

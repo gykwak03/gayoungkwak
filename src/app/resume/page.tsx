@@ -104,7 +104,7 @@ export default function ResumePage() {
       {/* Projects */}
       <Block title={{ en: "Projects", ko: "프로젝트" }}>
         <div className="space-y-4">
-          {projects.filter((p) => p.slug !== "sanggwon").map((p) => (
+          {projects.filter((p) => ["dentiscan", "sanggwon", "ss-ti"].includes(p.slug)).sort((a, b) => ["dentiscan", "sanggwon", "ss-ti"].indexOf(a.slug) - ["dentiscan", "sanggwon", "ss-ti"].indexOf(b.slug)).map((p) => (
             <div key={p.slug}>
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-medium">
@@ -148,6 +148,9 @@ export default function ResumePage() {
                 <p className="text-sm text-muted">
                   <T {...e.school} />
                 </p>
+                {e.note && (
+                  <p className="mt-1 text-xs text-subtle"><T {...e.note} /></p>
+                )}
               </div>
               <span className="text-sm text-subtle">
                 <T {...e.period} />
@@ -158,7 +161,7 @@ export default function ResumePage() {
       </Block>
 
       {/* Skills */}
-      <Block title={{ en: "Skills", ko: "기술" }}>
+      <Block title={{ en: "Technical Skills", ko: "기술" }}>
         <div className="space-y-3">
           {skills.map((s, i) => (
             <div key={i} className="grid gap-1 sm:grid-cols-[8rem_1fr] sm:gap-4">

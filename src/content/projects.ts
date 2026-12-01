@@ -42,7 +42,7 @@ export const projects: Project[] = [
       en: "2026 Seoul Metropolitan Government Big Data Competition · Startup Division, Product & Service Development · Grand Prize",
       ko: "2026 서울시 빅데이터 활용 경진대회 · 창업부문 제품·서비스 개발 분야 대상",
     },
-    period: { en: "2026", ko: "2026" },
+    period: { en: "Mar – Jun 2026", ko: "2026.03 – 2026.06" },
     role: { en: "Data & ML Lead", ko: "데이터·ML 개발 총괄" },
     collaborators: {
       en: "Minseo Ryu · Theo Kim · Jiho Park · Seonghwan Jang",
@@ -50,8 +50,8 @@ export const projects: Project[] = [
     },
     badge: { en: "Grand Prize · Mayor of Seoul Award", ko: "대상 · 서울특별시장상" },
     summary: {
-      en: "A decision-support service that estimates the three-year survival likelihood of prospective food-service business locations in Seoul. It received the Mayor of Seoul Award after winning the Grand Prize in the competition’s Startup Division. The data and ML pipeline combines 16 public datasets, 139 candidate features, leakage-aware temporal validation (final AUROC 0.69), probability calibration, and SHAP explanations.",
-      ko: "서울의 요식업 창업 후보지별 3년 생존 가능성을 예측하는 서비스로, 2026 서울시 빅데이터 활용 경진대회 창업부문 제품·서비스 개발 분야에서 대상을 수상해 서울특별시장상을 받았습니다. 데이터·ML 파이프라인은 공공데이터 16종, 후보 변수 139개, 데이터 누수를 차단한 시점 분할 검증(최종 AUROC 0.69), 확률 보정, SHAP 해석으로 구성됩니다.",
+      en: "A PropTech service for restaurant-site recommendations, developed by a five-person team. I led the data and ML pipeline integrating 16 public datasets and 139 candidate features. Development progressed from an initial five-year survival prototype (AUROC 0.55) to a three-year model (AUROC 0.69), with probability calibration and SHAP explanations. Grand Prize · Mayor of Seoul Award.",
+      ko: "5인 팀으로 개발한 음식점 창업 입지 추천 PropTech 서비스입니다. 데이터·ML 개발을 총괄해 공공데이터 16종과 후보 변수 139개를 결합했습니다. 초기 5년 생존 예측 프로토타입의 AUROC는 0.55였으며, 이후 3년 생존 모델은 0.69를 기록했습니다. 확률 보정·SHAP 설명을 구현했고, 서울시 빅데이터 경진대회 대상·서울특별시장상을 수상했습니다.",
     },
     tags: [
       "Product & Service Development",
@@ -112,7 +112,7 @@ export const projects: Project[] = [
       en: "Data Analysis Capstone Design",
       ko: "데이터분석 캡스톤디자인",
     },
-    period: { en: "2026", ko: "2026" },
+    period: { en: "Mar – Jun 2026", ko: "2026.03 – 2026.06" },
     role: {
       en: "Model Development, Backend & Deployment",
       ko: "모델 개발·백엔드·배포",
@@ -122,8 +122,8 @@ export const projects: Project[] = [
       ko: "최소영 · 유재원 · 권서연",
     },
     summary: {
-      en: "A two-stage RF-DETR and Swin Transformer pipeline that filters false-positive dental lesion candidates. Overall precision increased from 67.41% to 80.63%, while recall decreased from 73.25% to 62.74%. The AWS-deployed app displays lesion-level and mean confidence scores.",
-      ko: "RF-DETR의 병변 후보를 Swin Transformer로 재검증해 오탐을 걸러내는 2단계 파이프라인입니다. 전체 정밀도는 67.41%에서 80.63%로 높아졌고, 재현율은 73.25%에서 62.74%로 낮아졌습니다. AWS에 배포한 서비스에서 부위별·평균 신뢰도 점수를 제시합니다.",
+      en: "A four-person project using AlphaDent (1,320 photographs; 295 patients). We investigated caries-focused augmentation because caries detection lagged behind abrasion. I built IoU-labelled crops, compared classifiers, and integrated RF-DETR with a Swin Transformer classifier for an AWS EC2 screening demo. Pooled precision rose from 67.4% to 80.6%, with recall falling from 73.2% to 62.7%.",
+      ko: "AlphaDent 사진 1,320장·295명 기반의 4인 팀 프로젝트입니다. 마모보다 낮았던 충치 탐지 성능을 보완하려고 증강 실험을 진행했습니다. IoU 기반 crop 구축·분류기 비교·RF-DETR–Swin 통합과 AWS EC2 배포를 담당했습니다. 충치·마모 합산 Precision은 67.4%에서 80.6%로 높아졌고 Recall은 73.2%에서 62.7%로 낮아졌습니다.",
     },
     tags: [
       "PyTorch",
@@ -151,8 +151,8 @@ export const projects: Project[] = [
           ko: "치아 병변 탐지 결과를 표시한 DentiScan 화면",
         },
         caption: {
-          en: "Prototype output showing lesion candidates, per-region and mean confidence scores, and lesion counts.",
-          ko: "후보 병변 영역과 부위별·평균 신뢰도 점수, 병변 수를 함께 보여주는 시연 결과.",
+          en: "Prototype output showing lesion candidates, per-region confidence scores, and lesion counts.",
+          ko: "후보 병변 영역과 부위별 신뢰도 점수, 병변 수를 함께 보여주는 시연 결과.",
         },
         trimTop: 2,
       },
@@ -170,11 +170,11 @@ export const projects: Project[] = [
       en: "Food & Nutrition Capstone Design",
       ko: "식품영양학과 캡스톤디자인",
     },
-    period: { en: "Mar – Jul 2024", ko: "2024.03 – 2024.07" },
+    period: { en: "Sep – Dec 2024", ko: "2024.09 – 2024.12" },
     role: { en: "Sole Developer", ko: "단독 개발" },
     summary: {
-      en: "A 40-item web assessment of sugar and sodium intake and eating behavior, evaluated with KMO and Cronbach’s α. Personalized feedback helps users understand their eating habits and identify practical dietary improvements.",
-      ko: "당류·나트륨 섭취와 식행동을 측정하는 40문항 웹 설문으로, KMO와 Cronbach’s α로 문항을 평가했습니다. 개인별 피드백과 식생활 가이드를 통해 사용자가 자신의 식습관을 이해하고 실천 가능한 개선 방법을 찾도록 돕습니다.",
+      en: "A 40-item web assessment combining food frequency questionnaire (FFQ) items and eating-behavior questions for sugar and sodium. Analyzed 60 pilot responses (KMO 0.55–0.71; Cronbach’s α 0.58–0.80) and implemented median-based scoring, four preference types, and personalized dietary feedback.",
+      ko: "당류·나트륨 관련 식품 섭취 빈도(FFQ)와 식행동을 조사하는 40문항 웹 설문입니다. 파일럿 응답 60건을 분석했으며(KMO 0.55–0.71, Cronbach’s α 0.58–0.80), 중앙값 기반 점수화·4가지 선호 유형 분류·개인별 식생활 피드백을 구현했습니다.",
     },
     tags: ["JavaScript", "Statistics", "KMO", "Cronbach’s α", "Nutrition", "Python", "HTML/CSS"],
     links: [
